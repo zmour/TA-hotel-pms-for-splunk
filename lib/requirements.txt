@@ -1,0 +1,5 @@
+splunktaucclib==8.2.0
+splunk-sdk==3.0.1
+# solnlib 7.0.0: pure Python (8.x pulls grpcio/protobuf binaries, x86-only and CPython-version specific)
+solnlib==7.0.0
+requests

@@ -1,0 +1,161 @@
+<dashboard version="2" theme="light">
+  <label>Overview</label>
+  <description>What the add-on collects, how to configure it and whether collection is healthy.</description>
+  <definition><![CDATA[
+{
+  "title": "Overview",
+  "description": "What the add-on collects, how to configure it and whether collection is healthy.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    }
+  },
+  "defaults": {},
+  "visualizations": {
+    "viz_doc": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Hotel PMS Add-on for Splunk\n\nCollects and normalizes **hotel PMS** activity for fraud, security and PCI DSS use cases. One add-on for every PMS:\neach PMS has its own input type and account type; enable only the ones you use.\nCommunity add-on, not affiliated with or endorsed by the PMS vendors.\n\n| PMS | Status | Collection | Sourcetype |\n|---|---|---|---|\n| Oracle OPERA Cloud | supported | Input *Oracle OPERA Cloud - OHIP Business Events (Polling)* | `oracle:operacloud:businessevent` |\n| Oracle OPERA 5 | supported | Splunk DB Connect, SQL template in `README/dbconnect` | `oracle:opera5:useractivity` |\n| Mews, Cloudbeds, apaleo | planned | API inputs in the next releases | - |\n| protel, Shiji, Infor HMS, Agilysys, Stayntouch, RMS | planned | - | - |\n\n**OPERA Cloud setup:** 1. *Configuration > Oracle OPERA Cloud (OHIP)*: gateway URL, client ID/secret, app key,\nenterprise ID, scope (stored encrypted). 2. *Inputs*: a polling external system code **dedicated to Splunk** and the\nhotel IDs. 3. Review `hosp_opera_event_map.csv`: rows with `verified=false` are placeholders.\nThe OHIP Streaming API is deliberately not used (OHIP allows one consumer per stream).",
+        "fontSize": "small"
+      }
+    },
+    "viz_volume": {
+      "type": "splunk.line",
+      "title": "Events collected by sourcetype",
+      "dataSources": {
+        "primary": "ds_volume"
+      }
+    },
+    "viz_hotels": {
+      "type": "splunk.singlevalue",
+      "title": "Hotels sending data",
+      "dataSources": {
+        "primary": "ds_hotels"
+      }
+    },
+    "viz_health": {
+      "type": "splunk.table",
+      "title": "OHIP polling health (latest run per input and hotel)",
+      "dataSources": {
+        "primary": "ds_health"
+      }
+    },
+    "viz_unmapped": {
+      "type": "splunk.table",
+      "title": "Event names not mapped in hosp_opera_event_map.csv (to review)",
+      "dataSources": {
+        "primary": "ds_unmapped"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_volume": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=* (sourcetype=\"oracle:operacloud:businessevent\" OR sourcetype=\"oracle:opera5:useractivity\") | timechart count by sourcetype",
+        "queryParameters": {
+          "earliest": "$global_time.earliest$",
+          "latest": "$global_time.latest$"
+        }
+      }
+    },
+    "ds_hotels": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=* (sourcetype=\"oracle:operacloud:businessevent\" OR sourcetype=\"oracle:opera5:useractivity\") | stats dc(property_code) as hotels",
+        "queryParameters": {
+          "earliest": "$global_time.earliest$",
+          "latest": "$global_time.latest$"
+        }
+      }
+    },
+    "ds_health": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=* sourcetype=\"hospitality:addon:health\" | stats latest(status) as status latest(error) as last_error sum(events_ingested) as events sum(throttled) as throttled latest(_time) as last_run by input property_code | eval last_run=strftime(last_run,\"%F %T\")",
+        "queryParameters": {
+          "earliest": "$global_time.earliest$",
+          "latest": "$global_time.latest$"
+        }
+      }
+    },
+    "ds_unmapped": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=* (sourcetype=\"oracle:operacloud:businessevent\" OR sourcetype=\"oracle:opera5:useractivity\") | where isnull(hotel_action) | stats count by pms_vendor pms_event_name | sort - count",
+        "queryParameters": {
+          "earliest": "$global_time.earliest$",
+          "latest": "$global_time.latest$"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440
+    },
+    "globalInputs": [
+      "input_time"
+    ],
+    "structure": [
+      {
+        "item": "viz_doc",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_volume",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 420,
+          "w": 960,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_hotels",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 420,
+          "w": 480,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_health",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 720,
+          "w": 1440,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_unmapped",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1020,
+          "w": 1440,
+          "h": 320
+        }
+      }
+    ]
+  }
+}
+  ]]></definition>
+</dashboard>

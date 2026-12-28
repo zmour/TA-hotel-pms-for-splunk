@@ -1,0 +1,35 @@
+pms_vendor,pms_event_name,hotel_action,object_category,cim_action,sensitive,verified,note
+oracle_opera_cloud,NEW RESERVATION,reservation_created,reservation,created,false,true,Documented example event (Interpreting the Event)
+oracle_opera_cloud,UPDATE RESERVATION,reservation_updated,reservation,modified,false,true,Documented example event (Interpreting the Event)
+oracle_opera_cloud,NEW PAYMENT,payment,folio,created,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,NEW PAYMENT,payment,folio,created,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,NEW REFUND,refund,folio,created,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,NEW REFUND,refund,folio,created,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,POINTS REDEMPTION,points_redemption,folio,created,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,POINTS REDEMPTION,points_redemption,folio,created,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,POST COMPLIMENTARY,comp,folio,created,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,POST COMPLIMENTARY,comp,folio,created,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,CANCEL NO SHOW,noshow_cancel,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,CANCEL NO SHOW,noshow_cancel,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,ROOM MOVE,room_move,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,ROOM MOVE,room_move,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,EARLY DEPARTURE,early_departure,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,EARLY DEPARTURE,early_departure,reservation,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,NEW RATE CODE,rate_code_created,rate_code,created,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,NEW RATE CODE,rate_code_created,rate_code,created,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,UPDATE RATE CODE,rate_code_updated,rate_code,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,UPDATE RATE CODE,rate_code_updated,rate_code,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,VIEW CREDIT CARD,card_view,payment_card,read,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,VIEW CREDIT CARD,card_view,payment_card,read,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,EXPORT REPORT,report_export,report,read,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,EXPORT REPORT,report_export,report,read,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,RESET PASSWORD,password_reset,user_account,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,RESET PASSWORD,password_reset,user_account,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,CHANGE USER ROLE,privilege_change,user_account,modified,true,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,CHANGE USER ROLE,privilege_change,user_account,modified,true,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,LOGIN,login_success,authentication,success,false,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,LOGIN,login_success,authentication,success,false,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera_cloud,LOGIN FAILED,login_failure,authentication,failure,false,false,UNVERIFIED placeholder - replace with the real OHIP event name
+oracle_opera5,LOGIN FAILED,login_failure,authentication,failure,false,false,UNVERIFIED placeholder - replace with the real User Activity Log action type
+oracle_opera5,NEW RESERVATION,reservation_created,reservation,created,false,false,UNVERIFIED placeholder
+oracle_opera5,UPDATE RESERVATION,reservation_updated,reservation,modified,false,false,UNVERIFIED placeholder
